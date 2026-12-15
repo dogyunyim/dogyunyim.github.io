@@ -14,6 +14,8 @@ export function InteractiveWidgets({ type }: InteractiveWidgetsProps) {
       return <CosmosStudioWidget />;
     case 'carla-openusd':
       return <CarlaOpenUsdWidget />;
+    case 'kdic-chatbot':
+      return <KdicChatbotWidget />;
     case 'kdic-search':
       return <KdicSearchWidget />;
     case 'kdic-admin':
@@ -24,7 +26,35 @@ export function InteractiveWidgets({ type }: InteractiveWidgetsProps) {
 }
 
 function Sim2RealWidget() {
-  const [tab, setTab] = useState<'tl' | 'lane' | 'models'>('tl');
+  const [tab, setTab] = useState<'tl' | 'lane' | 'models' | 'showcase'>('tl');
+
+  const showcaseWorks = [
+    {
+      name: '① Town12 · 비 오는 도심',
+      spec: '121f · Seed 4000 · CFG 3.0',
+      controls: '혼합 깊이 0.5 · Seg 0.35 · WSM 0.15 · 재질 0.025(우천)',
+    },
+    {
+      name: '② Town12 · 맑은 낮',
+      spec: '121f · Seed 1024 · CFG 4.0',
+      controls: 'DepthLanes 0.52 · Seg 0.35 · WSM 0.13 · 재질 0.035(건조)',
+    },
+    {
+      name: '③ Town12 · 석양',
+      spec: '121f · Seed 5000 · CFG 3.0',
+      controls: '혼합 깊이 0.35 · Seg 0.35 · WSM 0.15 · 재질 0.025(건조)',
+    },
+    {
+      name: '④ Town12 · 야간',
+      spec: '121f · Seed 4000 · CFG 5.0',
+      controls: '혼합 깊이 0.5 · Seg 0.35 · WSM 0.15 · 재질 0.025(건조)',
+    },
+    {
+      name: '⑤ Town05 053 · 맑은 낮 좌회전',
+      spec: '93f · Seed 1024 · CFG 4.0',
+      controls: 'DepthLanes 0.556 · 점등색 Seg 0.394 · Vis 0.05 · 재질 0.035(건조)',
+    },
+  ];
 
   const tlStages = [
     {
@@ -94,6 +124,13 @@ function Sim2RealWidget() {
             onClick={() => setTab('models')}
           >
             6종 모델 비교표
+          </button>
+          <button
+            type="button"
+            className={`widget-tab ${tab === 'showcase' ? 'active' : ''}`}
+            onClick={() => setTab('showcase')}
+          >
+            대표작 5편 제작 설정
           </button>
         </div>
       </div>
@@ -171,6 +208,32 @@ function Sim2RealWidget() {
             ))}
           </tbody>
         </table>
+      )}
+
+      {tab === 'showcase' && (
+        <div>
+          <table className="widget-table">
+            <thead>
+              <tr>
+                <th>대표작 (Cosmos3-Nano)</th>
+                <th>프레임 · Seed · CFG</th>
+                <th>제어신호 · Normal/Roughness</th>
+              </tr>
+            </thead>
+            <tbody>
+              {showcaseWorks.map((w) => (
+                <tr key={w.name}>
+                  <td><strong>{w.name}</strong></td>
+                  <td style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{w.spec}</td>
+                  <td>{w.controls}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style={{ margin: '8px 0 0', fontSize: 11.5, color: 'var(--ink-muted)' }}>
+            공통 설정: Cosmos3-Nano · 1280×720 · 16fps · UniPC 24스텝 · 제어 가이던스 1.35 · shift 10 · 첫 프레임 조건 1장 · BaseColor/Depth/Metallic 게이트 0.
+          </p>
+        </div>
       )}
     </div>
   );
@@ -327,6 +390,127 @@ function CarlaOpenUsdWidget() {
               <div className="callout-label">정의 · 보정 확인 필요 (4개)</div>
               <p className="callout-text">예: 시뮬레이터 조향 입력값을 실측 핸들 각도로 직접 옮길 수 없어 별도 보정식을 확인 대상으로 남겼습니다.</p>
             </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function KdicChatbotWidget() {
+  const [tab, setTab] = useState<'intent' | 'answer' | 'domains'>('intent');
+
+  const domains = [
+    '예금자보호제도',
+    '예금보험금',
+    '고객 미수령금',
+    '착오송금',
+    '채무조정',
+    '은닉재산',
+  ];
+
+  const intents = ['정보 안내', '신청 · 처리', '현황 안내'];
+
+  const modes = [
+    { name: '쉬운 설명 모드', desc: '일반 민원인이 금융·법률 용어 없이 절차를 이해할 수 있도록 풀어서 안내' },
+    { name: '전문가 설명 모드', desc: '근거 조항·조건·예외 사항을 실무 기준에 맞춰 구체적으로 정리' },
+  ];
+
+  return (
+    <div className="widget-box">
+      <div className="widget-header">
+        <span className="widget-title">
+          <SlidersHorizontal size={15} />
+          인터랙티브 아키텍처: 질의 이해 · 답변 전략 · 6개 업무 UI
+        </span>
+        <div className="widget-tabs">
+          <button
+            type="button"
+            className={`widget-tab ${tab === 'intent' ? 'active' : ''}`}
+            onClick={() => setTab('intent')}
+          >
+            질의 이해 (V1.5 선정)
+          </button>
+          <button
+            type="button"
+            className={`widget-tab ${tab === 'answer' ? 'active' : ''}`}
+            onClick={() => setTab('answer')}
+          >
+            답변 전략 (C안 · D안)
+          </button>
+          <button
+            type="button"
+            className={`widget-tab ${tab === 'domains' ? 'active' : ''}`}
+            onClick={() => setTab('domains')}
+          >
+            6개 업무 &amp; UI 옵션
+          </button>
+        </div>
+      </div>
+
+      {tab === 'intent' && (
+        <div className="callout-panel" style={{ background: '#ffffff' }}>
+          <div className="callout-label">후보 V3.1 · V2.2 · V1.5 비교 → 최종 V1.5 선정 (팀 공동)</div>
+          <ul className="solution-list">
+            <li><strong>안전한 검색 이관</strong>: 모호한 질문은 무리하게 단정하지 않고 업무·의도 조건을 유지해 검색 단계로 넘기도록 설계했습니다.</li>
+            <li><strong>LLM 호출량 절감</strong>: 과도한 다단계 분류 호출(V3.1·V2.2 계열 대비)을 줄여 실제 서비스 응답 지연시간 균형을 맞췄습니다.</li>
+            <li><strong>단계별 진행 표시 UI</strong>: 질문 해석 → 공식 안내 검색 → 신청 조건/예외 확인 → 답변 정리 진행률(72% 등)을 실시간 표시합니다.</li>
+          </ul>
+        </div>
+      )}
+
+      {tab === 'answer' && (
+        <div className="two-col-detail" style={{ marginBottom: 0 }}>
+          <div className="callout-panel" style={{ background: '#ffffff' }}>
+            <div className="callout-label">기본 전략 · C안 (Evidence Pack + Fact Index)</div>
+            <p className="callout-text">
+              단일 업무 질문에 대해 검색된 공식 문단에서 직접 답변 판단과 연결된 핵심 근거만 추려 “왜 이렇게 답변했나요?” 카드와 공식 출처 5건을 함께 제시합니다.
+            </p>
+          </div>
+          <div className="callout-panel" style={{ background: '#ffffff' }}>
+            <div className="callout-label">교차 비교 · D안 (Answer Skeleton 선구성)</div>
+            <p className="callout-text">
+              두 개 이상의 업무나 조건을 비교해야 하는 질문에서는 답변 뼈대(Answer Skeleton)를 먼저 잡은 뒤 누락 없이 항목별 근거를 채워 응답합니다.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {tab === 'domains' && (
+        <div className="bar-compare-list">
+          <div>
+            <div className="callout-label" style={{ marginBottom: 6 }}>지원 대상 6개 핵심 업무</div>
+            <div className="pill-list">
+              {domains.map((d) => (
+                <span key={d} className="skill-pill" style={{ background: '#ffffff' }}>
+                  {d}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div>
+            <div className="callout-label" style={{ marginBottom: 6 }}>질의 의도 분류 (3종) &amp; 후속 질문</div>
+            <div className="pill-list">
+              {intents.map((i) => (
+                <span key={i} className="skill-pill" style={{ background: '#ffffff' }}>
+                  {i}
+                </span>
+              ))}
+              <span className="skill-pill" style={{ background: '#ffffff' }}>
+                공식 근거·출처 5건 펼치기
+              </span>
+              <span className="skill-pill" style={{ background: '#ffffff' }}>
+                이어서 많이 묻는 후속 질문 태그
+              </span>
+            </div>
+          </div>
+          <div className="two-col-detail" style={{ marginBottom: 0 }}>
+            {modes.map((m) => (
+              <div key={m.name} className="callout-panel" style={{ background: '#ffffff' }}>
+                <div className="callout-label">{m.name}</div>
+                <p className="callout-text">{m.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       )}

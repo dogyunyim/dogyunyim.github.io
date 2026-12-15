@@ -4,6 +4,7 @@ export type InteractiveWidgetType =
   | 'sim2real'
   | 'cosmos-studio'
   | 'carla-openusd'
+  | 'kdic-chatbot'
   | 'kdic-search'
   | 'kdic-admin'
   | 'control-lab';

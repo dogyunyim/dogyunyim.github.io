@@ -59,8 +59,8 @@ export const PROJECTS: Project[] = [
     period: '2026.11 (8주 인턴 5~7주차)',
     organization: '주식회사 파트리지시스템즈 AI팀 (미래내일 일경험 6기)',
     roleSummary: 'G-buffer 추출 실험 · 6종 생성형 모델 비교 · 신호등/차선 정량 검증 스크립트 · 대표작 제작',
-    thumbnail: './assets/images/intern_nano_rainy_detail.jpg',
-    thumbnailAlt: 'CARLA 053 좌회전 빗길 G-buffer Nano 실사 변환 상세 비교',
+    thumbnail: './assets/images/sim2real_showcase_rain_cover.jpg',
+    thumbnailAlt: 'Town12 비 오는 도심 Cosmos3-Nano 실사 변환 대표작',
     miniPipeline: ['CARLA·G-buffer', '제어신호(Seg·DepthLanes)', '6종 모델 변환', '렌즈·윤곽 검수'],
     cardMetrics: [
       { label: '야간 차선 윤곽 일치', value: '96.90%' },
@@ -158,17 +158,47 @@ export const PROJECTS: Project[] = [
     interactiveType: 'sim2real',
     videos: [
       {
-        src: './assets/videos/sim2real_weather_grid.mp4',
-        title: 'CARLA 053 장면 6종 날씨 실사 변환 비교 (G-buffer Nano v2)',
-        caption: '맑음·흐림·비·안개·눈·야간을 동일 053 좌회전 프레임에서 나란히 대조한 영상입니다.',
+        src: './assets/videos/sim2real_showcase_reel.mp4',
+        title: '대표작 5편 종합 릴 (Town12 4날씨 · Town05 053 좌회전, 36.06초)',
+        caption: 'Cosmos3-Nano(1280×720, 16fps, UniPC 24스텝) 기준으로 제작한 비→맑은 낮→석양→야간→053 좌회전 모음입니다.',
       },
       {
-        src: './assets/videos/gbuffer_7passes_grid.mp4',
-        title: 'CARLA 0.9.16 동기화 RGB + G-buffer 7패스 추출 그리드',
-        caption: '시뮬레이터에서 직접 뽑은 기하·재질 채널을 제어신호 소스로 활용했습니다.',
+        src: './assets/videos/sim2real_town12_rain.mp4',
+        title: '대표작 ① Town12 · 비 오는 도심 (1280×720 · 16fps · 121프레임)',
+        caption: '1.81초 앞차 브레이크 해제 시 아스팔트 붉은빛 감소, 4.00초 재점등 시 반사 복원을 확인했습니다(우천용 재질 강도 0.025).',
+      },
+      {
+        src: './assets/videos/sim2real_town12_sunny.mp4',
+        title: '대표작 ② Town12 · 맑은 낮 (1280×720 · 16fps · 121프레임)',
+        caption: 'DepthLanes 0.52 · Seg 0.35 · WSM 0.13 및 건조 재질 0.035로 석재 벽·창틀·차체 반사의 프레임 간 안정성을 유지했습니다.',
+      },
+      {
+        src: './assets/videos/sim2real_town12_sunset.mp4',
+        title: '대표작 ③ Town12 · 석양 (1280×720 · 16fps · 121프레임)',
+        caption: '도로 하단은 그늘에 남기고 상층 창과 앞차 뒷유리에만 노을빛이 걸리도록 혼합 깊이 0.35 · Seed 5000으로 구성했습니다.',
+      },
+      {
+        src: './assets/videos/sim2real_town12_night.mp4',
+        title: '대표작 ④ Town12 · 야간 (1280×720 · 16fps · 121프레임)',
+        caption: '좌측 청록색 CAFE·우측 붉은 BAR 간판과 실내등이 보도·유리에 색별로 번집니다(직선 전조등 노면은 다소 균일함).',
+      },
+      {
+        src: './assets/videos/sim2real_town05_053_sunny.mp4',
+        title: '대표작 ⑤ Town05 053 · 맑은 낮 좌회전 (1280×720 · 16fps · 93프레임)',
+        caption: 'DepthLanes 0.556 · 점등색 Seg 0.394 · Vis 0.05로 아스팔트 균열·보닛 하늘 반사를 살렸습니다(회전 후 원거리 창 일부 뭉개짐).',
       },
     ],
     images: [
+      {
+        src: './assets/images/sim2real_showcase_rain_cover.jpg',
+        title: '대표작 ① Town12 비 오는 도심 스틸컷 (브레이크등 노면 반사)',
+        caption: '혼합 깊이·Seg·WSM 3D 박스 투영과 Normal/Roughness 우천 재질 어댑터를 결합한 대표 변환 화면입니다.',
+      },
+      {
+        src: './assets/images/sim2real_showcase_053_cover.jpg',
+        title: '대표작 ⑤ Town05 053 맑은 낮 좌회전 스틸컷',
+        caption: '점등색 Seg와 DepthLanes를 적용해 녹색 신호 좌회전 교차로의 차선·신호등과 실사 질감을 함께 유지했습니다.',
+      },
       {
         src: './assets/images/intern_nano_rainy_detail.jpg',
         title: 'G-buffer Nano v2 빗길 변환 확대 비교',
@@ -297,9 +327,14 @@ export const PROJECTS: Project[] = [
     interactiveType: 'cosmos-studio',
     videos: [
       {
-        src: './assets/videos/cosmos_studio_gui001.mp4',
-        title: 'Cosmos Studio 웹 UI를 통한 CARLA 001번 22초 영상 변환 시연',
-        caption: '프리셋 불러오기, 대기열 등록, 진행률 추적 및 결과 비교 과정을 GUI로 처리했습니다.',
+        src: './assets/videos/sim2real_town05_053_sunny.mp4',
+        title: 'Cosmos Studio 프리셋 대표 출력 ① — Town05 053 맑은 낮 좌회전 (93프레임)',
+        caption: '워크벤치 화면의 053 교차로 실험을 프리셋 스냅샷(Seed 1024 · CFG 4.0 · DepthLanes/점등색 Seg/Vis)으로 재현한 대표 결과입니다.',
+      },
+      {
+        src: './assets/videos/sim2real_showcase_reel.mp4',
+        title: 'Cosmos Studio 프리셋 대표 출력 ② — 대표작 5편 종합 릴 (Town12 4날씨 · Town05 053)',
+        caption: '대기열 큐와 프리셋 저장 구조에서 씨드·스텝·제어 가중치·재질 강도를 고정해 일관되게 생성한 대표작 모음입니다.',
       },
     ],
     images: [
@@ -449,8 +484,157 @@ export const PROJECTS: Project[] = [
       '녹화 QC 101/101 통과는 프레임 수·이동·객체 관측 등 촬영 건전성 기준이며, 시나리오 의미 합격 여부와는 별개입니다. 조향 각도 등 정의 확인이 필요한 4개 시그널은 별도 보정 과제로 분류했습니다.',
   },
   {
-    id: 'kdic-search-eval',
+    id: 'kdic-rag-chatbot',
     order: 4,
+    category: 'rag',
+    categoryLabel: 'RAG · AI 도구',
+    badgeText: '팀 종합 프로젝트 · RAG 챗봇 본체',
+    title: '예금보험공사(KDIC) 업무 지원 RAG 챗봇',
+    subtitle:
+      '예금보험공사 6개 핵심 업무 공개자료를 기반으로 질의 이해(V1.5)·하이브리드 검색(Reranker)·근거 기반 답변(C/D안)을 통합한 업무 지원 AI 챗봇을 팀 공동으로 구축했습니다.',
+    period: '2026.06 ~ 09 (멋사 AI 엔지니어 5기 · 11주)',
+    organization: '멋쟁이사자처럼 NLP 5기 6조 (유민규 팀장 · 임도균 · 박주영)',
+    roleSummary: '팀 공동(질의분석·검색·답변 파이프라인 설계·통합) · 개인 전담(검색 평가기·Gold 검수·운영 관리자 UI/API·문서화)',
+    thumbnail: './assets/images/kdic_chatbot_answer.png',
+    thumbnailAlt: '예금보험공사 AI 챗봇 근거 기반 답변(Evidence Pack) 화면',
+    miniPipeline: ['6개 업무 · 옵션', '질의 이해(V1.5)', 'Hybrid+Reranker', 'C/D 근거 답변', '후속 질문 · 운영'],
+    cardMetrics: [
+      { label: '지원 업무 범위', value: '6개 업무 · 공개자료' },
+      { label: '적용 검색 성능', value: 'Hit@3 80.83%' },
+      { label: '답변 구조', value: 'C(근거) · D(교차비교)' },
+    ],
+    problem:
+      '예금자보호제도·착오송금·채무조정 등 금융 민원 문서는 규정이 세분화되어 키워드 검색만으로는 질문 의도에 맞는 조항을 찾기 어려웠고, 단순 LLM 요약은 출처 불명확이나 조건 누락 위험이 있었습니다.',
+    solution: [
+      '팀 공동으로 질의 이해 후보 V3.1·V2.2·V1.5를 비교해 안전한 검색 이관, LLM 호출량, 응답 지연시간 균형이 우수한 V1.5 질의 이해 파이프라인을 최종 선정했습니다.',
+      'Elasticsearch 기반 Hybrid A(BGE-M3 Dense 0.85 + BM25-Nori 0.15, Weighted RRF c=10) + Reranker 조합으로 1차 문서를 추리고, 단일 질의는 근거를 직접 매핑하는 C안(Evidence Pack + Fact Index), 교차 업무 비교는 D안(Answer Skeleton 선구성 후 답변)을 적용했습니다.',
+      '사용자 화면에 6개 업무 분류·3종 질의 의도·설명 수준(쉬운 설명/전문가 설명)·실시간 처리 단계 표시·공식 근거 5건 펼치기·후속 질문 추천을 구현하고, 본인이 제작한 검색 평가기·Gold 검수 도구·운영 관리자(반영센터/로그)와 연동했습니다.',
+    ],
+    metrics: [
+      {
+        label: '지원 업무 및 FAQ',
+        value: '6개 핵심 업무 영역',
+        note: '예금자보호제도 · 예금보험금 · 고객 미수령금 · 착오송금 · 채무조정 · 은닉재산',
+      },
+      {
+        label: '적용 검색기 성능 (120문항)',
+        value: 'Hit@3 80.83%',
+        note: 'Hybrid A + Reranker 로그 기준 (Recall@5 80.42%, nDCG@5 68.00%)',
+      },
+      {
+        label: '질의 이해 선정',
+        value: 'V1.5 최종 채택',
+        note: 'V3.1 · V2.2 대비 안전한 검색 이관과 LLM 호출량·지연시간 균형 확보',
+      },
+      {
+        label: '답변 생성 아키텍처',
+        value: 'C안 기본 · D안 교차비교',
+        note: 'C(Evidence Pack+Fact Index) / D(Answer Skeleton 선구성)',
+      },
+    ],
+    pipeline: [
+      {
+        step: '01',
+        title: '6개 업무 · 의도 · 설명 수준 입력',
+        detail: '사용자가 업무 분류(6종), 질의 의도(정보/신청·처리/현황), 쉬운·전문가 설명 모드를 선택해 질의 입력',
+      },
+      {
+        step: '02',
+        title: 'V1.5 질의 이해 · 단계 표시',
+        detail: '핵심 내용 파악 및 모호 질의 안전 이관, 처리 진행률(질의 분석→검색→조건/예외 확인→정리) 실시간 안내',
+      },
+      {
+        step: '03',
+        title: 'Hybrid A + Reranker 문서 검색',
+        detail: 'BGE-M3 의미 검색(0.85)과 BM25-Nori 형태소 검색(0.15) 결합 후 Reranker로 상위 근거 문단 재정렬',
+      },
+      {
+        step: '04',
+        title: 'C/D안 근거 중심 답변 생성',
+        detail: '기본 질문은 Evidence Pack(“왜 이렇게 답변했나요?”), 교차 업무 비교는 Answer Skeleton 구조로 응답',
+      },
+      {
+        step: '05',
+        title: '공식 출처 · 후속 질문 & 운영 반영',
+        detail: '공식 근거·출처 5건과 이어서 많이 묻는 질문 제공, 관리자 반영센터에서 프롬프트·청크를 승인/롤백 관리',
+      },
+    ],
+    glossary: [
+      {
+        term: '질의 이해 V1.5',
+        description:
+          'V3.1·V2.2·V1.5 세 후보 비교에서 과도한 LLM 다단계 호출을 피하고 검색 단계로 안전하게 질의를 전달해 채택한 버전입니다.',
+      },
+      {
+        term: 'C안 (Evidence Pack + Fact Index)',
+        description:
+          '검색된 공식 문단 중 실제 답변 판단과 직결된 핵심 근거만 추려 사용자에게 “왜 이렇게 답변했나요?” 형태로 함께 보여주는 구조입니다.',
+      },
+      {
+        term: 'D안 (Answer Skeleton)',
+        description:
+          '서로 다른 업무나 제도를 비교해야 하는 복합 질문에서 먼저 답변 뼈대(Skeleton)를 세운 뒤 항목별 근거를 채우는 방식입니다.',
+      },
+      {
+        term: '6개 지원 업무 & 설명 모드',
+        description:
+          '예금자보호제도·예금보험금·고객 미수령금·착오송금·채무조정·은닉재산 6개 분야와 쉬운 설명/전문가 설명 전환 옵션을 제공합니다.',
+      },
+    ],
+    interactiveType: 'kdic-chatbot',
+    videos: [
+      {
+        src: './assets/videos/kdic_chatbot_demo.mp4',
+        title: '예금보험공사 AI 챗봇 대화 · 근거(Evidence Pack) 시연',
+        caption: '질문 입력 후 단계별 진행 상태 표시, 근거 기반 답변과 공식 출처 확인 흐름을 시연한 영상입니다.',
+      },
+      {
+        src: './assets/videos/kdic_project2_demo.mp4',
+        title: '6조 실전 프로젝트 2 RAG 챗봇 통합 시연 영상',
+        caption: '질의 이해, 하이브리드+Reranker 검색, 답변 생성까지 통합 챗봇 파이프라인 동작을 보여줍니다.',
+      },
+    ],
+    images: [
+      {
+        src: './assets/images/kdic_chatbot_answer.png',
+        title: '근거 기반 답변 화면 ("왜 이렇게 답변했나요?" Evidence Pack)',
+        caption: '단순 요약에 그치지 않고 답변 판단과 직결된 공식 안내 문단과 추론 연결을 표시합니다.',
+      },
+      {
+        src: './assets/images/kdic_chatbot_progress.png',
+        title: '단계별 답변 준비 진행 상태 UI',
+        caption: '질문 핵심 파악, 공식 안내 검색, 조건·예외 확인, 답변 정리 단계를 실시간 진행률과 함께 보여줍니다.',
+      },
+      {
+        src: './assets/images/kdic_chatbot_home.png',
+        title: '챗봇 첫 화면 · 자주 묻는 질문 TOP 5',
+        caption: '예금 보호 한도, 착오송금 반환, 채무조정 등 대표 민원 질문을 첫 화면에서 바로 선택할 수 있습니다.',
+      },
+      {
+        src: './assets/images/kdic_chatbot_followup.png',
+        title: '공식 근거·출처 5건 및 이어서 많이 묻는 후속 질문',
+        caption: '답변 하단에 공식 출처(5건)와 #채무조정 신청 등 연관 후속 질문 태그를 제공합니다.',
+      },
+      {
+        src: './assets/images/kdic_chatbot_faq.png',
+        title: '6개 업무 분류별 자주 묻는 질문 탐색 화면',
+        caption: '예금자보호제도·착오송금·채무조정 등 6개 업무 카테고리별로 자주 묻는 질문을 필터링합니다.',
+      },
+      {
+        src: './assets/images/kdic_chatbot_options.png',
+        title: '업무 분류 · 질의 의도 · 설명 수준 설정 UI 모음',
+        caption: '6개 업무 선택, 3종 질의 의도(정보/신청·처리/현황), 쉬운 설명/전문가 설명 전환 패널입니다.',
+      },
+    ],
+    techStack: ['Python', 'Elasticsearch', 'BGE-M3 Dense', 'BM25 / Nori · Reranker', 'FastAPI · Streamlit', 'AWS EC2'],
+    roleBoundary:
+      '멋쟁이사자처럼 NLP 5기 6조(유민규 팀장, 임도균, 박주영)가 예금보험공사 공개자료를 바탕으로 제작한 교육용 팀 프로젝트입니다(예금보험공사 공식 서비스 아님). 질의분석(V1.5)·검색·답변(C/D안)·크롤링/청킹은 팀 공동 작업이며, 본인은 검색 평가기·비교 대시보드·Gold 검수 도구·운영 관리자 UI/API·캐시 로그·문서화를 전담했습니다.',
+    caveat:
+      '표기된 Hit@3 80.83%(Recall@5 80.42%, nDCG@5 68.00%)는 120문항 저장 검색 로그 비교 수치이며 최종 LLM 답변의 정오답률과 다릅니다. 교육·포트폴리오용 프로젝트로 상용 서비스 트래픽 기준 성과가 아닙니다.',
+  },
+  {
+    id: 'kdic-search-eval',
+    order: 5,
     category: 'rag',
     categoryLabel: 'RAG · AI 도구',
     badgeText: '검색 평가기 · Gold 검수 · 대시보드',
@@ -565,16 +749,6 @@ export const PROJECTS: Project[] = [
         title: '128문항 · 427청크 Gold 검수 도구',
         caption: '질문·정답 청크·원문을 단일 화면에서 대조하고 팀원 수정 JSON 충돌을 검출합니다.',
       },
-      {
-        src: './assets/images/kdic_chatbot_progress.png',
-        title: '통합 RAG 챗봇 질문 처리 단계 표시 화면',
-        caption: '질의 이해(V1.5)와 문서 검색·근거 추출 진행 상태를 사용자에게 안내합니다.',
-      },
-      {
-        src: './assets/images/kdic_chatbot_answer.png',
-        title: '통합 RAG 챗봇 근거 기반 답변 결과 화면',
-        caption: '추출된 근거 청크(Evidence Pack)와 함께 예금보험공사 공개자료 기반 답변을 출력합니다.',
-      },
     ],
     techStack: ['Python', 'Elasticsearch', 'BGE-M3', 'BM25 / Nori', 'Weighted RRF · Reranker', 'HTML / CSS / JS', 'Colab'],
     roleBoundary:
@@ -584,7 +758,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'kdic-admin-ops',
-    order: 5,
+    order: 6,
     category: 'rag',
     categoryLabel: 'RAG · AI 도구',
     badgeText: '운영 UI/API · 반영센터 · 캐시 로그',
@@ -671,16 +845,6 @@ export const PROJECTS: Project[] = [
         title: '수집·청킹 검수 및 빈 청크 차단 관리 화면',
         caption: '작업 상태뿐 아니라 파싱 원문·청크 메타데이터를 대조해 빈 청크 반영을 막습니다.',
       },
-      {
-        src: './assets/images/kdic_chatbot_home.png',
-        title: '서비스 프론트: 첫 화면 및 자주 묻는 질문 UI',
-        caption: '사용자가 업무 영역별 질문 예시를 바로 탐색할 수 있는 팀 챗봇 화면입니다.',
-      },
-      {
-        src: './assets/images/kdic_chatbot_faq.png',
-        title: '서비스 프론트: 6개 업무 분류별 질문 지원 화면',
-        caption: '관리자 파이프라인에서 검수·반영된 데이터 기반으로 동작합니다.',
-      },
     ],
     techStack: ['FastAPI', 'Streamlit', 'HTML / CSS / Vanilla JS', 'AWS EC2', 'Python', 'JSON / XLSX'],
     roleBoundary:
@@ -690,7 +854,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'autonomous-control-lab',
-    order: 6,
+    order: 7,
     category: 'control',
     categoryLabel: '차량 제어 · 연구',
     badgeText: '학회 논문 2편 · 졸업논문 · 동아리',
@@ -813,8 +977,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     organization: '멋쟁이사자처럼 · 6조 KDIC 업무 지원 RAG 챗봇 프로젝트',
     kind: '교육',
     detail:
-      '검색 평가기·8종 비교 대시보드(120문항 Hit@3 65.00%→80.83%), 128문항 Gold 검수 도구, 운영 관리자 UI/API·반영센터 구현',
-    relatedProjectId: 'kdic-search-eval',
+      'KDIC 6개 업무 RAG 챗봇(V1.5·C/D안), 검색 평가 대시보드(120문항 Hit@3 65.00%→80.83%), 128문항 Gold 검수 도구, 운영 관리자 UI/API 구현',
+    relatedProjectId: 'kdic-rag-chatbot',
   },
   {
     period: '2025.03 ~ 2025.11',
